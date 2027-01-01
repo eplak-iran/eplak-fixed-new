@@ -212,6 +212,14 @@ $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/admin-icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/admin-icon-180.png">
+<meta name="theme-color" content="#08172d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="پنل ای‌پلاک">
+<script defer src="assets/admin-pwa.js"></script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>عیب‌یابی اعلان‌ها — ای‌پلاک</title>

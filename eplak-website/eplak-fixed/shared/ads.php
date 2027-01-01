@@ -37,7 +37,7 @@ if (!defined('EPLAK_ADS_MAX_PER_PLACEMENT')) {
 
 /* سه جای بنر، به همان ترتیبی که در اپ دیده می‌شوند */
 if (!defined('EPLAK_ADS_PLACEMENTS')) {
-    define('EPLAK_ADS_PLACEMENTS', 'home_top,home_mid,dash_slim');
+    define('EPLAK_ADS_PLACEMENTS', 'home_top,home_mid,dash_slim,services_slim');
 }
 
 /* حداقل فاصله‌ی دو کلیکِ شمرده‌شده از یک IP روی یک تبلیغ (ثانیه).
@@ -75,6 +75,8 @@ function eplakAdsPlacementLabel(string $placement): string
             return 'خانه — بنر میانی (بالای میراث ورامین)';
         case 'dash_slim':
             return 'داشبورد — بنر باریک (زیر آب‌وهوا)';
+        case 'services_slim':
+            return 'خدمات — بنر باریک (زیر دیدار حضوری)';
         default:
             return $placement === '' ? '—' : $placement;
     }
@@ -280,7 +282,7 @@ function eplakAdsPublic(PDO $pdo, int $upLevels = 2): array
         'placements' => $grouped,
         'degraded'   => $list['degraded'],
         'hint'       => $list['hint'],
-        'count'      => count($grouped['home_top'] ?? []) + count($grouped['home_mid'] ?? []) + count($grouped['dash_slim'] ?? []),
+        'count'      => array_sum(array_map('count', $grouped)),
     ];
 }
 
@@ -456,6 +458,41 @@ function eplakAdsClickStats(PDO $pdo, array $ids): array
     return $stats;
 }
 
+/** Import the former services banner once, including on existing installations. */
+function eplakSeedServicesBanner(PDO $pdo): void
+{
+    $cols = eplakAdsTableColumns($pdo);
+    if (!is_array($cols) || !in_array('placement', $cols, true) || !in_array('image_path', $cols, true)) return;
+    $own = !$pdo->inTransaction();
+    try {
+        if ($own) $pdo->beginTransaction(); else $pdo->exec('SAVEPOINT eplak_seed_services_ad');
+        // The primary key serialises concurrent requests; rollback preserves retries on failure.
+        $sql = eplakIsSqlite($pdo)
+            ? "INSERT OR IGNORE INTO app_settings (setting_key,setting_value) VALUES ('ads_services_seeded','1')"
+            : "INSERT IGNORE INTO app_settings (setting_key,setting_value) VALUES ('ads_services_seeded','1')";
+        $claim = $pdo->prepare($sql); $claim->execute();
+        if ($claim->rowCount() === 1) {
+            $count = eplakAdsPlacementCount($pdo, 'services_slim');
+            if ($count === null) throw new RuntimeException('Cannot inspect services placement');
+            if ($count === 0) {
+                $result = eplakAdsCreate($pdo, [
+                    'placement'=>'services_slim', 'title'=>'ای‌پلاک — خرید و فروش خودرو',
+                    'alt_text'=>'ای‌پلاک — خرید و فروش خودرو', 'image_path'=>'assets/img/ad-eplak.jpg',
+                    'image_webp'=>'assets/img/ad-eplak.webp', 'link_url'=>'', 'sort_order'=>1, 'is_active'=>1
+                ]);
+                if (empty($result['id'])) throw new RuntimeException((string)($result['error'] ?? 'seed failed'));
+            }
+        }
+        if ($own) $pdo->commit(); else $pdo->exec('RELEASE SAVEPOINT eplak_seed_services_ad');
+    } catch (Throwable $e) {
+        try {
+            if ($own && $pdo->inTransaction()) $pdo->rollBack();
+            elseif (!$own && $pdo->inTransaction()) { $pdo->exec('ROLLBACK TO SAVEPOINT eplak_seed_services_ad'); $pdo->exec('RELEASE SAVEPOINT eplak_seed_services_ad'); }
+        } catch (Throwable $ignored) {}
+        error_log('[eplak][ads] services banner import failed: '.$e->getMessage());
+    }
+}
+
 /**
  * درجِ سه بنرِ فعلیِ اپ به‌عنوان تبلیغِ پیش‌فرض (یک‌بار).
  * تا وقتی مدیر چیزی عوض نکرده، ظاهر اپ دقیقاً مثل قبل می‌ماند.
@@ -463,6 +500,7 @@ function eplakAdsClickStats(PDO $pdo, array $ids): array
 function eplakSeedDefaultAds(PDO $pdo, ?array &$report = null): int
 {
     $report = ['inserted' => 0, 'skipped' => ''];
+    if (function_exists('eplakIsSqlite')) eplakSeedServicesBanner($pdo);
     if (!function_exists('eplakAppSetting')) {
         return 0;
     }

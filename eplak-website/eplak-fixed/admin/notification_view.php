@@ -47,10 +47,18 @@ $recipientTotal = count($recipientRows);
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/admin-icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/admin-icon-180.png">
+<meta name="theme-color" content="#08172d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="پنل ای‌پلاک">
+<script defer src="assets/admin-pwa.js"></script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>جزئیات اعلان شماره <?= (int)$send['id'] ?></title>
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <script src="assets/theme.js?v=7"></script>
   <script src="assets/persian-digits.js?v=6"></script>
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
