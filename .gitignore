@@ -5,3 +5,5 @@ build/
 .next/ 
 vendor/ 
 *.log 
+
+.signing/
