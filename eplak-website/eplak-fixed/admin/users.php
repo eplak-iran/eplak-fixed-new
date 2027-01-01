@@ -1,0 +1,277 @@
+<?php
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../shared/fcm.php';
+
+/* دسترسی: users — مدیرِ حوزه/معاونت به این صفحه نمی‌رسد (admin/includes/acl.php) */
+eplakRequirePermission('users');
+
+
+$users = getAllUsers($pdo);
+/* IP آخرین دستگاه‌های Android و PWA هر کاربر؛ شماره‌ها را پیش از تطبیق یکدست می‌کنیم
+   چون نسخه‌های قبلی ممکن است شماره را با +98، رقم فارسی یا بدون صفر ذخیره کرده باشند. */
+$userDeviceIps = [];
+$normalizeUserPhone = static function (string $phone): string {
+    if (function_exists('eplakPhoneKey')) return eplakPhoneKey($phone);
+    return preg_replace('/[^0-9+]/', '', $phone) ?? '';
+};
+$addUserDeviceIp = static function (string $phone, string $ip, string $kind) use (&$userDeviceIps, $normalizeUserPhone): void {
+    $key = $normalizeUserPhone($phone);
+    $ip = trim($ip);
+    if ($key === '' || filter_var($ip, FILTER_VALIDATE_IP) === false) return;
+    if (!isset($userDeviceIps[$key])) $userDeviceIps[$key] = ['android' => [], 'pwa' => []];
+    if (!isset($userDeviceIps[$key][$kind])) $userDeviceIps[$key][$kind] = [];
+    if (count($userDeviceIps[$key][$kind]) < 3 && !in_array($ip, $userDeviceIps[$key][$kind], true)) {
+        $userDeviceIps[$key][$kind][] = $ip;
+    }
+};
+try {
+    if (eplakFcmDeviceIpColumnReady($pdo)) {
+        $deviceIpRows = $pdo->query("SELECT user_phone, ip_address FROM device_tokens WHERE user_phone <> '' AND ip_address <> '' ORDER BY last_seen_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        foreach ($deviceIpRows as $row) $addUserDeviceIp((string) ($row['user_phone'] ?? ''), (string) ($row['ip_address'] ?? ''), 'android');
+    }
+} catch (Throwable $e) {
+    /* اگر جدول اندروید در دیتابیس قدیمی قابل خواندن نبود، PWA همچنان نمایش داده شود. */
+}
+try {
+    if (function_exists('eplakPushIpColumnReady') && eplakPushIpColumnReady($pdo)) {
+        $webIpRows = $pdo->query("SELECT user_phone, ip_address FROM push_subscriptions WHERE user_phone <> '' AND ip_address <> '' ORDER BY last_seen_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        foreach ($webIpRows as $row) $addUserDeviceIp((string) ($row['user_phone'] ?? ''), (string) ($row['ip_address'] ?? ''), 'pwa');
+    }
+} catch (Throwable $e) {
+    /* ستون ممکن است روی هاست قدیمی قابل ارتقا نباشد؛ جدول کاربران باید همچنان لود شود. */
+}
+
+// محاسبه آمار
+$totalUsers = count($users);
+$activeUsers = count(array_filter($users, fn($u) => ($u['report_count'] ?? 0) > 0));
+/* «کاربران جدید» با ساعتِ خودِ دیتابیس سنجیده می‌شود (created_at و اکنون هر دو
+   از یک ساعت) تا ۳:۳۰ جابه‌جاییِ منطقه‌ی زمانی مرزِ هفته را عوض نکند. */
+$weekSeconds = 7 * 86400;
+$newUsers = count(array_filter($users, function ($u) use ($pdo, $weekSeconds) {
+    $age = eplakDbAgeSeconds($u['created_at'] ?? null, $pdo);
+    return $age >= 0 && $age <= $weekSeconds;
+}));
+?>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت کاربران</title>
+  <link rel="stylesheet" href="assets/style.css?v=10">
+  <script src="assets/theme.js?v=7"></script>
+  <script src="assets/persian-digits.js?v=6"></script>
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="logo-light" src="assets/img/logo.png" alt="ای‌پلاک">
+        <img class="logo-dark" src="assets/img/logo-light.png" alt="ای‌پلاک">
+      </div>
+      <nav data-testid="admin-sidebar">
+<?php /* منوی آگاه از دسترسی — admin/includes/acl.php */ ?>
+<?= eplakAdminSidebar('users') ?>      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>
+            <i class="fas fa-users" style="color: #0f766e; margin-left: 12px;"></i>
+            مدیریت کاربران
+          </h1>
+          <p>مشاهده و مدیریت کاربران ثبت‌شده در سامانه</p>
+        </div>
+        <div class="topbar-right">
+          <a href="user_add.php" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> کاربر جدید
+          </a>
+        </div>
+      </header>
+
+      <!-- ===== آمار کاربران ===== -->
+      <div class="stats-mini">
+        <div class="stat-item">
+          <i class="fas fa-users" style="color: #0f766e;"></i>
+          <span>کل کاربران: <strong><?= $totalUsers ?></strong></span>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-user-check" style="color: #16a34a;"></i>
+          <span>کاربران فعال: <strong><?= $activeUsers ?></strong></span>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-user-plus" style="color: #2563eb;"></i>
+          <span>کاربران جدید (۷ روز): <strong><?= $newUsers ?></strong></span>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-flag" style="color: #d97706;"></i>
+          <span>کل گزارش‌ها: <strong><?= array_sum(array_column($users, 'report_count')) ?></strong></span>
+        </div>
+      </div>
+
+      <!-- ===== جدول کاربران ===== -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>
+            <i class="fas fa-list" style="color: #0f766e; margin-left: 10px;"></i>
+            لیست کاربران
+          </h2>
+          <div class="panel-actions">
+            <input type="text" id="searchUser" class="search-input" placeholder="جستجوی کاربر..." onkeyup="filterUsers()">
+            <select id="filterUser" class="filter-select" onchange="filterUsers()">
+              <option value="all">همه کاربران</option>
+              <option value="active">فعال (دارای گزارش)</option>
+              <option value="inactive">غیرفعال (بدون گزارش)</option>
+              <option value="new">جدید (۷ روز اخیر)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th><i class="fas fa-user"></i> نام</th>
+                <th><i class="fas fa-phone"></i> موبایل</th>
+                <th><i class="fas fa-network-wired"></i> IP موبایل</th>
+                <th><i class="fas fa-map-pin"></i> آدرس</th>
+                <th><i class="fas fa-id-card"></i> کد ملی</th>
+                <th><i class="fas fa-flag"></i> گزارش‌ها</th>
+                <th><i class="fas fa-calendar"></i> تاریخ ثبت</th>
+                <th><i class="fas fa-cogs"></i> عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php $counter = 1; ?>
+              <?php foreach ($users as $user): ?>
+                <tr data-phone="<?= htmlspecialchars($user['phone']) ?>" 
+                    data-report-count="<?= (int)$user['report_count'] ?>"
+                    data-created="<?= htmlspecialchars($user['created_at']) ?>">
+                  <td><?= $counter++ ?></td>
+                  <td>
+                    <div class="user-info">
+                      <div class="user-avatar">
+                        <?= htmlspecialchars(mb_substr($user['name'], 0, 1)) ?>
+                      </div>
+                      <strong><?= htmlspecialchars($user['name']) ?></strong>
+                    </div>
+                  </td>
+                  <td dir="ltr"><?= htmlspecialchars($user['phone']) ?></td>
+                  <td dir="ltr" style="font-family:monospace; font-size:12px;">
+                    <?php $ips = $userDeviceIps[$normalizeUserPhone((string) $user['phone'])] ?? []; ?>
+                    <?php $hasUserIp = false; ?>
+                    <?php foreach (['android' => 'Android', 'pwa' => 'PWA'] as $ipKind => $ipLabel): ?>
+                      <?php if (!empty($ips[$ipKind])): $hasUserIp = true; ?>
+                        <div><span style="font-family:inherit; color:#64748b;"><?= htmlspecialchars($ipLabel) ?>:</span> <?= htmlspecialchars(implode('، ', $ips[$ipKind])) ?></div>
+                      <?php endif; ?>
+                    <?php endforeach; ?>
+                    <?php if (!$hasUserIp): ?>—<?php endif; ?>
+                  </td>
+                  <td><?= htmlspecialchars($user['address'] ?? '—') ?></td>
+                  <td dir="ltr"><?= htmlspecialchars($user['nid'] ?? '—') ?></td>
+                  <td>
+                    <a href="user_reports.php?phone=<?= urlencode($user['phone']) ?>" class="report-count-badge">
+                      <i class="fas fa-flag"></i> <?= (int)$user['report_count'] ?>
+                    </a>
+                  </td>
+                  <td><?= htmlspecialchars(eplakFaDateTimeOf($user['created_at'] ?? null, '—')) ?></td>
+                  <td>
+                    <div class="action-buttons">
+                      <a href="user_view.php?id=<?= (int)$user['id'] ?>" class="btn-action view" title="مشاهده">
+                        <i class="fas fa-eye"></i>
+                      </a>
+                      <a href="user_edit.php?id=<?= (int)$user['id'] ?>" class="btn-action edit" title="ویرایش">
+                        <i class="fas fa-pen"></i>
+                      </a>
+                      <a href="actions.php?type=user_delete&id=<?= (int)$user['id'] ?><?= eplakCsrfQuery() ?>" class="btn-action delete" title="حذف" onclick="return confirm('آیا از حذف این کاربر اطمینان دارید؟\nهمه گزارش‌های این کاربر نیز حذف خواهند شد.')">
+                        <i class="fas fa-trash"></i>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+
+        <?php if (empty($users)): ?>
+          <div class="empty-state">
+            <i class="fas fa-user-slash" style="font-size: 48px; color: #94a3b8;"></i>
+            <p>هیچ کاربری در سامانه ثبت نشده است.</p>
+            <a href="user_add.php" class="btn btn-primary" style="margin-top: 12px;">
+              <i class="fas fa-user-plus"></i> افزودن کاربر جدید
+            </a>
+          </div>
+        <?php endif; ?>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== جستجو و فیلتر کاربران =====
+    /* ارقام فارسی/عربی را به لاتین تبدیل می‌کند تا جستجو با هر دو نوع عدد کار کند */
+    function normalizeDigits(value) {
+      return String(value == null ? '' : value)
+        .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+        .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    }
+    function filterUsers() {
+      const searchTerm = normalizeDigits(document.getElementById('searchUser').value.toLowerCase().trim());
+      const filterType = document.getElementById('filterUser').value;
+      const rows = document.querySelectorAll('#usersTable tbody tr');
+      
+      rows.forEach(row => {
+        const name = normalizeDigits(row.querySelector('td:nth-child(2) strong')?.textContent?.toLowerCase() || '');
+        const phone = row.dataset.phone || '';
+        const reportCount = parseInt(row.dataset.reportCount) || 0;
+        const created = row.dataset.created || '';
+        
+        // جستجو
+        let show = name.includes(searchTerm) || phone.includes(searchTerm);
+        
+        // فیلتر
+        if (show) {
+          switch (filterType) {
+            case 'active':
+              show = reportCount > 0;
+              break;
+            case 'inactive':
+              show = reportCount === 0;
+              break;
+            case 'new':
+              const daysAgo = (Date.now() - new Date(created).getTime()) / (1000 * 60 * 60 * 24);
+              show = daysAgo <= 7;
+              break;
+            default:
+              show = true;
+          }
+        }
+        
+        row.style.display = show ? '' : 'none';
+      });
+      
+      // نمایش پیام خالی
+      const visibleRows = document.querySelectorAll('#usersTable tbody tr:not([style*="display: none"])');
+      let emptyMsg = document.querySelector('.filter-empty');
+      
+      if (visibleRows.length === 0) {
+        if (!emptyMsg) {
+          emptyMsg = document.createElement('div');
+          emptyMsg.className = 'filter-empty';
+          emptyMsg.innerHTML = `
+            <i class="fas fa-search" style="font-size: 28px; color: #94a3b8;"></i>
+            <p style="color: #94a3b8; margin-top: 8px;">نتیجه‌ای یافت نشد.</p>
+          `;
+          document.querySelector('#usersTable').after(emptyMsg);
+        }
+        emptyMsg.style.display = 'block';
+      } else if (emptyMsg) {
+        emptyMsg.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
