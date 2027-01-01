@@ -51,6 +51,9 @@
   function showScreen(id, options) {
     if (!id) return;
     const currentId = getCurrentActiveScreenId();
+    if (currentId === 'screen-otp' && id !== 'screen-otp' && typeof window.eplakStopOtpSmsConsent === 'function') {
+      window.eplakStopOtpSmsConsent();
+    }
     const opts = options || {};
     const skipHistory = !!opts.skipHistory;
     const replace = !!opts.replace;

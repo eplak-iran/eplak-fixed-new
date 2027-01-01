@@ -589,6 +589,8 @@ function eplakAdminSidebar(string $active = ''): string
         ['key' => 'ads',           'href' => 'ads.php',           'icon' => 'fa-bullhorn',           'label' => 'تبلیغات',                'perm' => 'ads'],
         ['key' => 'rewards',       'href' => 'rewards.php',       'icon' => 'fa-gift',               'label' => 'جوایز و کد دریافت',       'perm' => 'rewards'],
         ['key' => 'news',          'href' => 'news.php',          'icon' => 'fa-newspaper',          'label' => 'اخبار و دانستنی‌ها',      'perm' => 'news'],
+        ['key' => 'transport',     'href' => 'transport.php',     'icon' => 'fa-bus', 'label' => 'حمل‌ونقل و ترافیک', 'perm' => 'settings'],
+        ['key' => 'business',      'href' => 'business.php',      'icon' => 'fa-store', 'label' => 'کسب‌وکارها', 'perm' => 'settings'],
         ['key' => 'places',        'href' => 'places.php',        'icon' => 'fa-map-location-dot',   'label' => 'اماکن شهری',             'perm' => 'places'],
         ['key' => 'notifications', 'href' => 'notifications.php', 'icon' => 'fa-bell',               'label' => 'ارسال اعلان',            'perm' => 'notifications'],
         ['key' => 'notif_diag',    'href' => 'notif_diag.php',    'icon' => 'fa-stethoscope',        'label' => 'عیب‌یابی اعلان‌ها',       'perm' => 'notifications'],

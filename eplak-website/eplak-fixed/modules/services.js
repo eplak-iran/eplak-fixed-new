@@ -121,51 +121,47 @@
       title: 'ویترین دیجیتال اصناف و مشاغل ورامین',
       sub: 'معرفی مغازه‌ها، خدمات، ساعات کاری و آدرس محله',
       badge: { text: 'ویژه', tone: 'new' },
-      chips: ['نقشه محله', 'شماره تماس', 'گالری محصولات'],
+      chips: ['نقشه محله', 'شماره تماس', 'تصویر فروشگاه'],
       intro:
-        'هر واحد تجاری و خدماتی در ورامین دارای یک صفحه ویترین اختصاصی است؛ شامل تصاویر فروشگاه، منوی محصولات، تخفیف‌های جاری و موقعیت مکانی جهت رونق اقتصاد محلی و خرید آسان همشهریان.',
+        'فروشگاه‌ها می‌توانند اطلاعات، تصویر، نشانی و موقعیت خود را ثبت کنند تا پس از بررسی مدیر در ویترین منتشر شود.',
       caps: [
         { icon: '🛍️', title: 'صفحه اختصاصی کسب‌وکار', desc: 'معرفی محصولات و خدمات با قابلیت جستجوی نام و رسته شغلی.' },
         { icon: '📍', title: 'مسیریابی روی نقشه', desc: 'امکان هدایت مشتریان به نشانی دقیق فروشگاه.' },
-        { icon: '⭐', title: 'نظرات و امتیاز شهروندان', desc: 'ایجاد فضای اعتماد و رقابت سالم در کیفیت خدمات.' }
+        { icon: '⭐', title: 'تصویر فروشگاه', desc: 'نمایش تصویر فروشگاه پس از بررسی مدیر.' }
       ],
       action: { label: 'ثبت و ویرایش ویترین من', kind: 'toast', toast: 'سامانه ثبت ویترین اصناف به زودی آماده دریافت مدارک است' }
     },
     {
       id: 'biz_ads',
       groupId: 'business',
-      short: 'ای‌پلاک ادز',
+      short: 'آگهی‌های ویژه',
       icon: '📢',
       accent: '245,158,11',
-      title: 'ای‌پلاک ادز (تبلیغات محلی هوشمند)',
-      sub: 'نمایش آگهی کسب‌وکارها به اهالی محلات مرتبط',
+      title: 'آگهی‌های ویژه',
+      sub: 'معرفی آگهی کسب‌وکارهای محلی پس از تأیید مدیر',
       badge: { text: 'هدفمند', tone: 'live' },
-      chips: ['تبلیغات محلی', 'بنر درون‌برنامه', 'بالاترین بازدهی'],
+      chips: ['تبلیغات محلی', 'تصویر آگهی', 'بررسی مدیر'],
       intro:
-        'سامانه مدرن تبلیغات درون‌برنامه‌ای ای‌پلاک به صاحبان کسب‌وکارهای ورامین این امکان را می‌دهد که بنرها و جشنواره‌های فروش خود را دقیقاً به ساکنان همان منطقه یا مخاطبان هدف نمایش دهند.',
+        'صاحبان کسب‌وکار می‌توانند آگهی محلی خود را همراه تصویر ثبت کنند؛ پس از تأیید پرداخت و محتوا توسط مدیر، آگهی در همین بخش منتشر می‌شود.',
       caps: [
-        { icon: '🎯', title: 'تفکیک جغرافیایی محلات', desc: 'انتخاب نمایش تبلیغ در میدان امام، کارخانه قند، خیرآباد و...' },
-        { icon: '📊', title: 'گزارش شفاف کلیک و بازدید', desc: 'مشاهده آمار واقعی علاقه‌مندی شهروندان به تبلیغ شما.' }
+        { icon: '🎯', title: 'جستجوی آگهی‌ها', desc: 'جستجو بر اساس نام، رسته و نشانی.' },
+        { icon: '📊', title: 'تصویر و اطلاعات آگهی', desc: 'نمایش اطلاعات پس از تأیید مدیر.' }
       ],
       action: { label: 'سفارش تبلیغات محلی', kind: 'toast', toast: 'بسته‌های تبلیغاتی محله‌محور ای‌پلاک ادز' }
     },
     {
       id: 'biz_license',
       groupId: 'business',
-      short: 'پروانه کسب',
-      icon: '📋',
+      short: 'جستجوی مشاغل',
+      icon: '🔎',
       accent: '245,158,11',
-      title: 'صدور و تمدید پروانه کسب الکترونیک',
-      sub: 'پیگیری پرونده جواز صنفی با اتصال به درگاه ملی مجوزها',
-      badge: { text: 'یکپارچه', tone: 'ok' },
-      chips: ['استعلام آنلاین', 'بدون کاغذبازی', 'درگاه ملی'],
-      intro:
-        'تسریع روند اخذ استعلامات سه‌گانه شهرداری (آتش‌نشانی، عوارض و نظارت فنی) برای دریافت یا تمدید جواز کسب اصناف شهرستان ورامین بدون نیاز به دویدن در شعب اداری.',
-      caps: [
-        { icon: '⚡', title: 'استعلامات همزمان', desc: 'ارسال خودکار مدارک به ایمنی، شهرسازی و مالی شهرداری.' },
-        { icon: '🔔', title: 'اطلاع‌رسانی وضعیت پرونده', desc: 'پیامک مرحله به مرحله تایید یا نیاز به رفع نقص.' }
-      ],
-      action: { label: 'پیگیری استعلام جواز', kind: 'toast', toast: 'کد رهگیری درگاه ملی مجوزها را آماده داشته باشید' }
+      title: 'جستجو و دسته‌بندی مشاغل ورامین',
+      sub: 'پیدا کردن فروشگاه‌ها و خدمات بر اساس نام و رسته',
+      badge: { text: 'جستجو', tone: 'new' },
+      chips: ['نام فروشگاه', 'رسته شغلی', 'محله'],
+      intro: 'کسب‌وکارهای منتشرشده را با نام، رسته و نشانی جستجو کنید.',
+      caps: [],
+      action: { label: 'جستجوی مشاغل', kind: 'toast' }
     },
     {
       id: 'biz_market',
@@ -268,78 +264,20 @@
 
     /* ---------------- ۴. حمل و نقل و ترافیک ---------------- */
     {
-      id: 'trn_fleet',
-      groupId: 'transport',
-      short: 'پایش ناوگان',
-      icon: '🚌',
-      accent: '59,130,246',
-      title: 'پایش لحظه‌ای اتوبوس و تاکسی ورامین',
-      sub: 'مشاهده زنده حرکت اتوبوس‌ها و تاکسی‌ها روی نقشه شهر',
-      badge: { text: 'زنده GPS', tone: 'live' },
-      chips: ['زمان رسیدن', 'خطوط اتوبوسرانی', 'خطوط تاکسیرانی'],
-      intro:
-        'دیگر در ایستگاه معطل نمانید! سامانه ردیابی ماهواره‌ای (AVL) اتوبوس‌ها و تاکسی‌های خطی ورامین، مکان لحظه‌ای خودرو و زمان دقیق رسیدن به ایستگاه شما را تخمین می‌زند.',
-      caps: [
-        { icon: '📡', title: 'ردیابی زنده مکانی', desc: 'مشاهده حرکت اتوبوس‌های خط راه‌آهن، خیرآباد، قرچک و میدان امام.' },
-        { icon: '⏱️', title: 'تخمین زمان انتظار', desc: 'محاسبه زمان تقریبی ورود به ایستگاه بر مبنای ترافیک معابر.' },
-        { icon: '📢', title: 'ثبت شکایات و اشیاء گمشده', desc: 'پیگیری سریع جامانده‌ها در ناوگان عمومی ورامین.' }
-      ],
-      action: { label: 'مشاهده زنده ناوگان روی نقشه', kind: 'screen', target: 'screen-map' }
+      id: 'trn_fleet', groupId: 'transport', short: 'خطوط و ناوگان', icon: '🚌', accent: '59,130,246',
+      title: 'اطلاعات خطوط و ناوگان', sub: 'مشاهده منابع آنلاین خطوط حمل‌ونقل', chips: [], intro: 'مشاهده منابع آنلاین خطوط حمل‌ونقل', caps: []
     },
     {
-      id: 'trn_metro',
-      groupId: 'transport',
-      short: 'مترو و قطار',
-      icon: '🚇',
-      accent: '59,130,246',
-      title: 'برنامه حرکت قطار حومه‌ای و مترو ورامین - تهران',
-      sub: 'ساعت حرکت ایستگاه راه‌آهن ورامین به تهران و بالعکس',
-      badge: { text: 'جدول روزانه', tone: 'ok' },
-      chips: ['قطار حومه‌ای', 'ایستگاه راه‌آهن', 'اطلاع از تاخیرها'],
-      intro:
-        'جدول کامل و لحظه‌ای حرکت قطارهای حومه‌ای ورامین به ایستگاه‌های تهران، ری، پیشوا و گرمسار. همراه با اعلام آنی تاخیرها یا تغییرات در برنامه حرکت در روزهای تعطیل و کاری.',
-      caps: [
-        { icon: '⏰', title: 'برنامه ساعتی رفت و برگشت', desc: 'حرکت منظم قطارهای صبحگاهی به سمت تهران و عصرگاهی به ورامین.' },
-        { icon: '🔔', title: 'هشدار تاخیر و لغو', desc: 'اعلان فوری تغییرات در حرکت قطارها به مسافران روزانه.' },
-        { icon: '🎫', title: 'خرید بلیت قطار حومه‌ای', desc: 'لینک مستقیم به سامانه فروش الکترونیک رجا.' }
-      ],
-      action: { label: 'مشاهده جدول حرکت قطارها', kind: 'toast', toast: 'ساعت حرکت قطارهای حومه‌ای ورامین به‌روزرسانی شد' }
+      id: 'trn_metro', groupId: 'transport', short: 'قطار حومه‌ای', icon: '🚇', accent: '59,130,246',
+      title: 'برنامه قطار حومه‌ای', sub: 'مشاهده برنامه در منبع آنلاین', chips: [], intro: 'مشاهده برنامه در منبع آنلاین', caps: []
     },
     {
-      id: 'trn_ticket',
-      groupId: 'transport',
-      short: 'بلیت الکترونیک',
-      icon: '💳',
-      accent: '59,130,246',
-      title: 'کارت بلیت شهری و شارژ الکترونیک',
-      sub: 'شارژ آنلاین کارت اتوبوس و خرید بلیت تک‌سفره با QR',
-      badge: { text: 'کارت‌خوان NFC', tone: 'ok' },
-      chips: ['شارژ با موبایل', 'بلیت بارکدی', 'بدون پول نقد'],
-      intro:
-        'پایان دغدغه پول خرد در اتوبوس‌های ورامین! با ثبت شماره سریال کارت اتوبوس، آن را در چند ثانیه از طریق درگاه بانکی شارژ کنید یا با خرید بلیت بارکدی، گوشی خود را جلوی بارکدخوان بگیرید.',
-      caps: [
-        { icon: '📲', title: 'شارژ با کارت بانکی', desc: 'افزایش اعتبار آنی کارت اتوبوس بدون مراجعه به باجه.' },
-        { icon: '🎟️', title: 'بلیت بارکدی تک‌سفره', desc: 'تولید بارکد دوبعدی روی صفحه برای مسافران میهمان.' }
-      ],
-      action: { label: 'شارژ کارت اتوبوس', kind: 'toast', toast: 'شماره سریال ۱۶ رقمی کارت اتوبوس را وارد نمایید' }
+      id: 'trn_ticket', groupId: 'transport', short: 'بلیت الکترونیک', icon: '💳', accent: '59,130,246',
+      title: 'بلیت الکترونیک', sub: 'اطلاعات و وضعیت دسترسی بلیت', chips: [], intro: 'اطلاعات و وضعیت دسترسی بلیت', caps: []
     },
     {
-      id: 'trn_traffic_plan',
-      groupId: 'transport',
-      short: 'طرح ترافیک',
-      icon: '🛑',
-      accent: '59,130,246',
-      title: 'طرح ترافیک و مجوزهای تردد شهری',
-      sub: 'استعلام دوربین‌های پلاک‌خوان و رزرو تردد در هسته مرکزی',
-      badge: { text: 'مرکز شهر', tone: 'live' },
-      chips: ['میدان امام', 'دوربین پلاک‌خوان', 'سهمیه ساکنین'],
-      intro:
-        'مدیریت تردد خودروها در محدوده‌های پرترافیک تجاری ورامین (خیابان شهدا، میدان امام و خیابان طالقانی). استعلام تردد غیرمجاز و امکان ثبت پلاک ساکنان و کسبه جهت تردد آسان.',
-      caps: [
-        { icon: '📷', title: 'استعلام با شماره پلاک', desc: 'مشاهده ساعات ثبت تخلف توسط دوربین‌های هوشمند شهری.' },
-        { icon: '🏡', title: 'ثبت سهمیه اهالی محل', desc: 'معافیت و تخفیف ویژه برای ساکنان داخل محدوده مرکزی.' }
-      ],
-      action: { label: 'استعلام وضعیت پلاک', kind: 'toast', toast: 'پلاک خودرو را برای استعلام تردد وارد فرمایید' }
+      id: 'trn_traffic_plan', groupId: 'transport', short: 'تردد و ترافیک', icon: '🛑', accent: '59,130,246',
+      title: 'تردد و مجوز ترافیک', sub: 'اطلاع از وضعیت خدمات تردد', chips: [], intro: 'اطلاع از وضعیت خدمات تردد', caps: []
     },
 
     /* ---------------- ۵. مناقصات و مزایده‌ها ---------------- */
@@ -567,12 +505,12 @@
     {
       id: 'business',
       title: 'کسب و کار',
-      desc: 'ویترین اصناف، ای‌پلاک ادز، پروانه و بازارچه ورامین',
+      desc: 'آگهی‌های ویژه، ویترین اصناف، بازارچه ورامین و جستجوی مشاغل',
       icon: '🏪',
       accent: '245,158,11',
       accentColor: '#fbbf24',
       badge: '۴ خدمت',
-      ids: ['biz_showcase', 'biz_ads', 'biz_license', 'biz_market']
+      ids: ['biz_ads', 'biz_showcase', 'biz_market', 'biz_license']
     },
     {
       id: 'environment',
@@ -587,7 +525,7 @@
     {
       id: 'transport',
       title: 'حمل و نقل و ترافیک',
-      desc: 'پایش زنده ناوگان، مترو، قطار حومه‌ای و طرح ترافیک',
+      desc: 'اطلاعات ناوگان، قطار حومه‌ای، بلیت و خدمات تردد',
       icon: '🚇',
       accent: '59,130,246',
       accentColor: '#60a5fa',
@@ -738,10 +676,10 @@
     {
       id: 'biz_ads',
       groupId: 'business',
-      short: 'Eplak Ads',
+      short: 'Featured Ads',
       icon: '📢',
       accent: '245,158,11',
-      title: 'Eplak Ads (Hyperlocal Advertising)',
+      title: 'Featured Ads',
       sub: 'Display promotional banners to citizens in specific neighborhoods',
       badge: { text: 'Targeted', tone: 'live' },
       chips: ['Local Reach', 'In-App Banner', 'High ROI'],
@@ -754,22 +692,10 @@
       action: { label: 'Book Local Ad Campaign', kind: 'toast', toast: 'Hyperlocal Eplak Ads campaign packages.' }
     },
     {
-      id: 'biz_license',
-      groupId: 'business',
-      short: 'Trade License',
-      icon: '📋',
-      accent: '245,158,11',
-      title: 'Digital Business License & Renewal',
-      sub: 'Track trade permit applications integrated with National Licensing Portal',
-      badge: { text: 'Integrated', tone: 'ok' },
-      chips: ['Online Tracking', 'Zero Paperwork', 'National Hub'],
-      intro:
-        'Accelerates municipal safety, zoning, and tax inquiries required for obtaining or renewing business licenses without endless bureau visits.',
-      caps: [
-        { icon: '⚡', title: 'Concurrent Clearances', desc: 'Automated forwarding to Fire Safety, Zoning, and Revenue.' },
-        { icon: '🔔', title: 'SMS Status Alerts', desc: 'Step-by-step approval and deficit notifications.' }
-      ],
-      action: { label: 'Track License Inquiries', kind: 'toast', toast: 'Have your national license tracking code ready.' }
+      id: 'biz_license', groupId: 'business', short: 'Find Businesses', icon: '🔎', accent: '245,158,11',
+      title: 'Find local businesses', sub: 'Search by name, category or address', badge: { text: 'Search', tone: 'new' },
+      chips: ['Store', 'Category', 'Location'], intro: 'Search published local businesses.', caps: [],
+      action: { label: 'Search', kind: 'toast' }
     },
     {
       id: 'biz_market',
@@ -872,77 +798,20 @@
 
     /* ---------------- 4. Transportation & Traffic ---------------- */
     {
-      id: 'trn_fleet',
-      groupId: 'transport',
-      short: 'Transit Fleet',
-      icon: '🚌',
-      accent: '59,130,246',
-      title: 'Real-Time Bus & Taxi Fleet Tracker',
-      sub: 'Live GPS location of municipal buses and shared taxis on the map',
-      badge: { text: 'Live GPS', tone: 'live' },
-      chips: ['ETA Calculation', 'Bus Routes', 'Taxi Lines'],
-      intro:
-        'No more waiting in the dark! GPS-tracked municipal buses and shared cabs in Varamin show live coordinates and accurate station arrival time estimates.',
-      caps: [
-        { icon: '📡', title: 'Live Map Position', desc: 'Watch buses along Railway, Kheirabad, and Central Square lines.' },
-        { icon: '⏱️', title: 'Accurate ETA', desc: 'Traffic-aware estimates of vehicle arrival time.' },
-        { icon: '📢', title: 'Lost & Found Service', desc: 'Quick recovery channel for items misplaced in public transit.' }
-      ],
-      action: { label: 'Open Live Fleet Map', kind: 'screen', target: 'screen-map' }
+      id: 'trn_fleet', groupId: 'transport', short: 'Fleet and routes', icon: '🚌', accent: '59,130,246',
+      title: 'Fleet and route information', sub: 'Explore online public transport information', chips: [], intro: 'Explore online public transport information', caps: []
     },
     {
-      id: 'trn_metro',
-      groupId: 'transport',
-      short: 'Train & Metro',
-      icon: '🚇',
-      accent: '59,130,246',
-      title: 'Varamin - Tehran Commuter Train & Metro Timetable',
-      sub: 'Daily departure schedule between Varamin Railway Station and Tehran',
-      badge: { text: 'Daily Schedule', tone: 'ok' },
-      chips: ['Commuter Rail', 'Varamin Station', 'Delay Alerts'],
-      intro:
-        'Complete real-time timetables for commuter trains connecting Varamin to Tehran, Rey, Pishva, and Garmsar, complete with delay notifications and weekend schedules.',
-      caps: [
-        { icon: '⏰', title: 'Hourly Train Schedule', desc: 'Frequent morning trains to Tehran and evening return runs.' },
-        { icon: '🔔', title: 'Delay & Cancellation Alerts', desc: 'Instant push notifications for daily commuters.' }
-      ],
-      action: { label: 'View Train Schedule', kind: 'toast', toast: 'Commuter train timetable updated.' }
+      id: 'trn_metro', groupId: 'transport', short: 'Commuter rail', icon: '🚇', accent: '59,130,246',
+      title: 'Commuter train timetable', sub: 'Check timetables at the online source', chips: [], intro: 'Check timetables at the online source', caps: []
     },
     {
-      id: 'trn_ticket',
-      groupId: 'transport',
-      short: 'E-Ticket & Card',
-      icon: '💳',
-      accent: '59,130,246',
-      title: 'City Transit Pass & Online Card Recharge',
-      sub: 'Recharge bus cards via debit card or buy QR single-ride tickets',
-      badge: { text: 'Contactless NFC', tone: 'ok' },
-      chips: ['Mobile Top-up', 'QR Code Tickets', 'Cashless City'],
-      intro:
-        'Say goodbye to loose change! Enter your 16-digit card number to reload bus passes in seconds or generate digital QR tickets to scan directly at the turnstile.',
-      caps: [
-        { icon: '📲', title: 'Online Debit Top-up', desc: 'Instant card balance refill without ticket kiosk lines.' },
-        { icon: '🎟️', title: 'One-Time QR Passes', desc: 'Generate on-screen tickets for occasional riders and visitors.' }
-      ],
-      action: { label: 'Recharge Bus Pass', kind: 'toast', toast: 'Enter your 16-digit transit card number.' }
+      id: 'trn_ticket', groupId: 'transport', short: 'Electronic tickets', icon: '💳', accent: '59,130,246',
+      title: 'Electronic tickets', sub: 'Ticket service availability', chips: [], intro: 'Ticket service availability', caps: []
     },
     {
-      id: 'trn_traffic_plan',
-      groupId: 'transport',
-      short: 'Traffic Zone',
-      icon: '🛑',
-      accent: '59,130,246',
-      title: 'Downtown Traffic Zone & Permit Management',
-      sub: 'Automated ANPR camera inquiries and downtown resident permits',
-      badge: { text: 'Downtown Core', tone: 'live' },
-      chips: ['Emam Square', 'ANPR Cameras', 'Resident Quota'],
-      intro:
-        'Traffic regulation for high-density business streets in central Varamin (Shohada, Emam Square, and Taleghani). Inquire plate violations and register local resident permits.',
-      caps: [
-        { icon: '📷', title: 'Plate Violation Lookup', desc: 'View timestamps captured by smart license-plate cameras.' },
-        { icon: '🏡', title: 'Resident Exemption', desc: 'Exemptions and special access for neighborhood residents.' }
-      ],
-      action: { label: 'Check License Plate Status', kind: 'toast', toast: 'Enter vehicle plate to verify zone status.' }
+      id: 'trn_traffic_plan', groupId: 'transport', short: 'Traffic and permits', icon: '🛑', accent: '59,130,246',
+      title: 'Traffic and permits', sub: 'Traffic service availability', chips: [], intro: 'Traffic service availability', caps: []
     },
 
     /* ---------------- 5. Tenders & Auctions ---------------- */
@@ -1170,12 +1039,12 @@
     {
       id: 'business',
       title: 'Business & Commerce',
-      desc: 'Storefronts, Eplak Ads, trade licenses & Varamin market',
+      desc: 'Featured ads, storefronts, Varamin market & business search',
       icon: '🏪',
       accent: '245,158,11',
       accentColor: '#fbbf24',
       badge: '4 Services',
-      ids: ['biz_showcase', 'biz_ads', 'biz_license', 'biz_market']
+      ids: ['biz_ads', 'biz_showcase', 'biz_market', 'biz_license']
     },
     {
       id: 'environment',
@@ -1190,7 +1059,7 @@
     {
       id: 'transport',
       title: 'Transportation & Traffic',
-      desc: 'Live fleet tracker, metro, commuter rail & traffic plan',
+      desc: 'Fleet information, commuter rail, tickets and traffic services',
       icon: '🚇',
       accent: '59,130,246',
       accentColor: '#60a5fa',
@@ -1281,6 +1150,11 @@
     return '';
   }
 
+  // A single directional icon keeps navigation consistent across the services flow.
+  function svcArrow(isEn) {
+    return '<svg class="svc-nav-icon' + (isEn ? ' svc-nav-icon-en' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M11 6.5 5.5 12 11 17.5"/><path d="M18 7v2M18 15v2" opacity=".55"/></svg>';
+  }
+
   function renderServices() {
     const wrap = document.getElementById('servicesListWrap');
     if (!wrap) return;
@@ -1310,7 +1184,7 @@
         '<div class="svc-search-icon-box">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
         '</div>' +
-        '<input type="text" id="mainServicesSearchInput" class="svc-search-input" placeholder="' + searchPlaceholder + '" oninput="handleMainServicesSearch(this.value)" autocomplete="off">' +
+        '<input type="text" id="mainServicesSearchInput" class="svc-search-input" aria-label="' + (isEn ? 'Search services' : 'جستجوی خدمات') + '" placeholder="' + searchPlaceholder + '" oninput="handleMainServicesSearch(this.value)" autocomplete="off">' +
         '<button type="button" id="mainServicesSearchClear" class="svc-search-clear" onclick="clearMainServicesSearch()" style="display:none;" aria-label="' + (isEn ? 'Clear' : 'پاک کردن') + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
         '</button>' +
@@ -1348,10 +1222,10 @@
       : 'ثبت نوبت ملاقات عمومی، پیگیری مستقیم مطالبات شهری و طرح چهره‌به‌چهره موضوعات با مدیریت ارشد شهرداری و اعضای شورا';
     const meetingAction = isEn ? 'Book Appointment & Submit Request' : 'رزرو وقت و ثبت درخواست دیدار';
 
-    html += '<div class="svc-vip-meeting-card" onclick="openMayorMeetingService()">' +
+    html += '<button type="button" class="svc-vip-meeting-card" onclick="openMayorMeetingService()">' +
       '<div class="svc-vip-top">' +
         '<div class="svc-vip-top-left">' +
-          '<div class="svc-vip-icon">🏛️</div>' +
+          '<div class="svc-vip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M12 3 3 8h18L12 3Z"/></svg></div>' +
           '<span class="svc-vip-badge">' + meetingBadge + '</span>' +
         '</div>' +
         '<span class="svc-vip-tag">' + meetingTag + '</span>' +
@@ -1362,22 +1236,19 @@
       '</div>' +
       '<div class="svc-vip-footer">' +
         '<span class="svc-vip-action">' + meetingAction + '</span>' +
-        '<span class="svc-vip-arrow">' + (isEn ? '→' : '←') + '</span>' +
+        '<span class="svc-vip-arrow" aria-hidden="true">' + svcArrow(isEn) + '</span>' +
       '</div>' +
-    '</div>';
+    '</button>';
 
     html += '</div>';
 
     // بنر باریک ای‌پلاک: خرید و فروش خودرو (تمام‌عرض، بین VIP و نوار آمار)
-    html += '<div class="svc-ad-slim" onclick="handleSvcAdClick()" role="link" aria-label="ای‌پلاک — خرید و فروش خودرو">' +
+    html += '<div class="svc-ad-slim" id="adSlotServicesSlim" data-ad-placement="services_slim" onclick="if (!window.EplakAds || !window.EplakAds.isActive(&quot;services_slim&quot;)) handleSvcAdClick()" role="link" aria-label="تبلیغات خدمات" hidden>' +
       '<div class="home-ad-badge">' +
         '<span class="home-ad-badge-dot" style="background:#14e0c8; box-shadow:0 0 6px #14e0c8;"></span>' +
         '<span data-i18n="ad_sponsored">' + (isEn ? 'Ad' : 'تبلیغات') + '</span>' +
       '</div>' +
-      '<picture>' +
-        '<source srcset="assets/img/ad-eplak.webp?v=2" type="image/webp">' +
-        '<img src="assets/img/ad-eplak.jpg?v=2" alt="ای‌پلاک — خرید و فروش خودرو" class="dash-ad-slim-img" decoding="async" width="1560" height="312">' +
-      '</picture>' +
+      '<picture><source srcset="assets/img/ad-eplak.webp?v=2" type="image/webp"><img src="assets/img/ad-eplak.jpg?v=2" alt="ای‌پلاک — خرید و فروش خودرو" class="dash-ad-slim-img" decoding="async" width="1560" height="312"></picture>' +
     '</div>';
 
     // نوار وضعیت + راهنما — درخواست کاربر: زیر کادر دیدار حضوری
@@ -1395,7 +1266,7 @@
 
     groups.forEach(function (group) {
       html += '' +
-        '<div class="svc-square-card" style="--accent-rgb:' + group.accent + '; --accent-color:' + group.accentColor + ';" onclick="openServiceCategory(\'' + group.id + '\')">' +
+        '<button type="button" class="svc-square-card" style="--accent-rgb:' + group.accent + '; --accent-color:' + group.accentColor + ';" onclick="openServiceCategory(\'' + group.id + '\')">' +
           '<div class="svc-square-top">' +
             '<div class="svc-square-icon">' + renderLuxIcon(group.id, group.icon) + '</div>' +
             '<span class="svc-square-badge">' + group.badge + '</span>' +
@@ -1405,15 +1276,16 @@
             '<p class="svc-square-sub">' + group.desc + '</p>' +
             '<div class="svc-square-footer">' +
               '<span>' + (isEn ? 'View Services' : 'مشاهده خدمات') + '</span>' +
-              '<span class="svc-square-arrow">' + (isEn ? '→' : '←') + '</span>' +
+              '<span class="svc-square-arrow" aria-hidden="true">' + svcArrow(isEn) + '</span>' +
             '</div>' +
           '</div>' +
-        '</div>';
+        '</button>';
     });
     html += '</div>';
     html += '</div>';
 
     wrap.innerHTML = html;
+    if (window.EplakAds && typeof window.EplakAds.refreshSlots === 'function') window.EplakAds.refreshSlots();
   }
 
   /* =========================================================
@@ -1435,8 +1307,8 @@
       : svcPersianDigits(group.ids.length) + ' خدمت تخصصی در این بخش';
 
     let html = '' +
-      '<div class="svc-cat-hero" style="--accent:' + group.accent + ';">' +
-        '<span class="svc-cat-glow"></span>' +
+      '<div class="svc-cat-hero' + (group.id === 'business' ? ' svc-cat-business' : group.id === 'transport' ? ' svc-cat-transport' : '') + '" style="--accent:' + group.accent + ';">' +
+        (group.id === 'business' ? '<img class="svc-business-hero-image" src="assets/img/business/showcase.jpg?v=2" alt=""><span class="svc-business-hero-shade" aria-hidden="true"></span>' : group.id === 'transport' ? '<img class="svc-business-hero-image" src="assets/img/transport/fleet.jpg" alt=""><span class="svc-transport-hero-shade" aria-hidden="true"></span>' : '<span class="svc-cat-glow"></span>') +
         '<div class="svc-cat-hero-top">' +
           '<div class="svc-cat-icon" style="background:rgba(' + group.accent + ',0.2); border-color:rgba(' + group.accent + ',0.35); font-size:32px; width:56px; height:56px;">' + renderLuxIcon(group.id, group.icon) + '</div>' +
           '<div class="svc-cat-hero-text">' +
@@ -1527,6 +1399,32 @@
     if (!s) return '';
 
     const isEn = isEnglishActive();
+    const businessTiles = {
+      biz_showcase: { image:'showcase.jpg', label:'ویترین اصناف', note:'فروشگاه‌های اطراف شما', tag:'کشف فروشگاه‌ها', cls:'store' },
+      biz_ads: { image:'ads.jpg', label:'آگهی‌های ویژه', note:'برای بیشتر دیده شدن', tag:'CIP · VIP', cls:'ads' },
+      biz_license: { image:'search.jpg', label:'جستجوی مشاغل', note:'کسب‌وکار دلخواهت را پیدا کن', tag:'نام، عنوان شغلی و نشانی', cls:'search' },
+      biz_market: { image:'market.jpg', label:'بازارچه ورامین', note:'دست‌سازه‌ها و تولیدات محلی', tag:'خرید از شهر خودمان', cls:'market' }
+    };
+    const transportTiles = {
+      trn_fleet:{image:'fleet', cls:'fleet', tag:isEn?'Routes':'مسیرهای شهری', note:isEn?'Bus and taxi information':'مسیرها و اطلاعات ناوگان'},
+      trn_metro:{image:'train', cls:'train', tag:isEn?'Commuter rail':'سفر ریلی', note:isEn?'Check the online timetable':'برنامه حرکت قطارهای حومه‌ای'},
+      trn_ticket:{image:'ticket', cls:'ticket', tag:isEn?'Information':'اطلاع‌رسانی', note:isEn?'Ticket availability':'وضعیت خدمات بلیت'},
+      trn_traffic_plan:{image:'traffic', cls:'traffic', tag:isEn?'Information':'اطلاع‌رسانی', note:isEn?'Traffic services':'وضعیت خدمات تردد'}
+    };
+    if (transportTiles[id]) {
+      const t = transportTiles[id];
+      return '<button type="button" class="business-service-tile transport-tile transport-tile-'+t.cls+'" onclick="openTransportTile(this,\''+id+'\')">' +
+        '<img src="assets/img/transport/'+t.image+'.jpg" alt="" loading="lazy"><span class="business-tile-shade"></span><span class="business-tile-content"><span class="business-tile-tag">'+t.tag+'</span><strong>'+s.short+'</strong><span>'+t.note+'</span></span><span class="business-tile-arrow" aria-hidden="true">'+svcArrow(isEn)+'</span></button>';
+    }
+    if (businessTiles[id]) {
+      const tile = businessTiles[id];
+      const title = isEn ? s.short : tile.label;
+      const note = isEn ? s.sub : tile.note;
+      return '<button type="button" class="business-service-tile business-tile-'+tile.cls+'" onclick="openBusinessTile(this,\''+id+'\')">' +
+        '<img src="assets/img/business/'+tile.image+'?v=2" alt="" loading="lazy">' +
+        '<span class="business-tile-shade"></span><span class="business-tile-content"><span class="business-tile-tag">'+tile.tag+'</span>' +
+        '<strong>'+title+'</strong><span>'+note+'</span></span><span class="business-tile-arrow" aria-hidden="true">' + svcArrow(isEn) + '</span></button>';
+    }
     const chipsHtml = (s.chips && s.chips.length)
       ? '<div class="svc-chips">' + s.chips.map(function (c) { return '<span class="svc-chip">' + c + '</span>'; }).join('') + '</div>'
       : '';
@@ -1535,9 +1433,7 @@
       ? '<span class="svc-badge svc-badge-' + (s.badge.tone || 'ok') + '">' + s.badge.text + '</span>'
       : '';
 
-    const arrowSvg = isEn
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1);"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    const arrowSvg = svcArrow(isEn);
 
     return '' +
       '<div class="svc-card" style="--accent:' + s.accent + ';" onclick="openServiceDetail(\'' + s.id + '\')">' +
@@ -1555,10 +1451,51 @@
       '</div>';
   }
 
+  function openTransportTile(button, id) {
+    if (button && button.classList) button.classList.add('is-tapped');
+    openServiceDetail(id);
+  }
+  window.openTransportTile = openTransportTile;
+
+  const transportDetails = {
+    trn_fleet: {image:'fleet',source:'fleet', fa:'اطلاعات خطوط و ناوگان', en:'Fleet and routes', text:'منبع آنلاین خطوط و ایستگاه‌ها در صورت معرفی ارائه‌دهنده نمایش داده می‌شود. موقعیت زنده خودرو و زمان رسیدن در حال حاضر در دسترس نیست.', enText:'A public route source will be available when configured. Live vehicle positions and arrival times are not available.'},
+    trn_metro: {image:'train',source:'train', fa:'قطار حومه‌ای', en:'Commuter rail', text:'برنامه را در منبع آنلاین بررسی کنید. منبع پیش‌فرض یک رسانه مستقل است؛ زمان‌ها ممکن است تغییر کنند، پیش از سفر از راه‌آهن تأیید کنید.', enText:'Check the online source. The default source is an independent publication; confirm times with the railway before travel.'},
+    trn_ticket: {image:'ticket',fa:'بلیت الکترونیک',en:'Electronic tickets', text:'خرید بلیت و شارژ کارت در این اپ فعال نیست و پرداختی انجام نمی‌شود.',enText:'Ticket purchase and card top-up are not available in this app.'},
+    trn_traffic_plan: {image:'traffic',fa:'تردد و ترافیک',en:'Traffic and permits', text:'استعلام پلاک و صدور مجوز تردد در این اپ فعال نیست. این صفحه صرفاً اطلاع‌رسانی است.',enText:'Plate inquiries and permits are not available in this app; this page is informational.'}
+  };
+  let transportRequest = 0;
+  function showTransportDetail(id) {
+    const item=transportDetails[id], wrap=document.getElementById('serviceDetailWrap');
+    if (!item || !wrap) return;
+    const en=isEnglishActive(), seq=++transportRequest;
+    lastOpenedServiceId=id; if (typeof window !== 'undefined') window.lastOpenedServiceId=id;
+    wrap.innerHTML='<section class="transport-detail"><div class="transport-detail-hero"><img src="assets/img/transport/'+item.image+'.jpg" alt=""><div class="transport-detail-shade"></div><div class="transport-detail-heading"><span>'+(en?'TRANSPORT & TRAFFIC':'حمل‌ونقل و ترافیک')+'</span><h2>'+(en?item.en:item.fa)+'</h2></div></div><div class="transport-info"><h3>'+(en?'Service information':'اطلاعات خدمت')+'</h3><p>'+(en?item.enText:item.text)+'</p><div class="transport-source" id="transportSource" role="status">'+(item.source ? (en?'Loading source…':'در حال دریافت منبع…') : (en?'Information only':'فقط اطلاع‌رسانی'))+'</div></div></section>';
+    showScreen('screen-service-detail');
+    if (!item.source) return;
+    const area=document.getElementById('transportSource');
+    const unavailable=en?'Online source unavailable.':'منبع آنلاین در دسترس نیست.';
+    if (typeof window.fetch !== 'function') { area.textContent=unavailable; return; }
+    const base=typeof window.eplakApiBase === 'function' ? String(window.eplakApiBase()).replace(/\/+$/, '') : 'api';
+    window.fetch(base+'/transport.php',{cache:'no-store'}).then(function(r){if(!r.ok) throw new Error('source');return r.json();}).then(function(data){
+      if (seq!==transportRequest || !area.isConnected) return;
+      const raw=data && data.success && data.sources && data.sources[item.source];
+      let url; try {url=new URL(raw); if(url.protocol!=='https:' || url.username || url.password) throw new Error('url');} catch(e) {area.textContent=unavailable;return;}
+      area.textContent='';
+      const link=document.createElement('a');link.className='transport-source-link';link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent=en?'Open online source':'مشاهده منبع آنلاین';
+      link.addEventListener('click',function(event){
+        if (window.EplakAds && typeof window.EplakAds.openExternal === 'function') { event.preventDefault();window.EplakAds.openExternal(url.href); }
+      });
+      area.appendChild(link);
+    }).catch(function(){if(seq===transportRequest && area.isConnected) area.textContent=unavailable;});
+  }
+
   /* =========================================================
      Render — صفحه جزئیات سرویس (Service Detail)
   ========================================================= */
   function openServiceDetail(id) {
+    if (transportDetails[id]) { showTransportDetail(id); return; }
+    if (['biz_showcase', 'biz_ads', 'biz_license', 'biz_market'].includes(id) && typeof window.openBusinessDirectory === 'function') { window.openBusinessDirectory(id); return; }
     lastOpenedServiceId = id;
     if (typeof window !== 'undefined') window.lastOpenedServiceId = id;
     const s = svcById(id);
@@ -1614,11 +1551,10 @@
 
     /* دکمه اقدام */
     if (s.action) {
-      const arrowTransform = isEn ? 'transform:rotate(180deg);' : '';
       html += '<div style="padding:0 16px; margin-top:12px;">' +
         '<button class="btn-teal" style="width:100%;" onclick="serviceAction(\'' + s.id + '\')">' +
           '<span>' + s.action.label + '</span>' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;' + arrowTransform + '"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+          svcArrow(isEn) +
         '</button>' +
       '</div>';
     }
@@ -1980,10 +1916,10 @@
         ? 'Book in-person appointment, direct public audience with Mayor and City Council members.'
         : 'ثبت نوبت ملاقات عمومی، پیگیری مستقیم مطالبات شهری و طرح چهره‌به‌چهره موضوعات با مدیریت ارشد شهرداری و اعضای شورا';
 
-      html += '<div class="svc-vip-meeting-card" onclick="openMayorMeetingService()" style="margin:0;">' +
+      html += '<button type="button" class="svc-vip-meeting-card" onclick="openMayorMeetingService()" style="margin:0;">' +
         '<div class="svc-vip-top">' +
           '<div class="svc-vip-top-left">' +
-            '<div class="svc-vip-icon">🏛️</div>' +
+            '<div class="svc-vip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M12 3 3 8h18L12 3Z"/></svg></div>' +
             '<span class="svc-vip-badge">' + meetingBadge + '</span>' +
           '</div>' +
           '<span class="svc-vip-tag">' + meetingTag + '</span>' +
@@ -1994,9 +1930,9 @@
         '</div>' +
         '<div class="svc-vip-footer">' +
           '<span class="svc-vip-action">' + (isEn ? 'Book Appointment' : 'رزرو وقت و ثبت درخواست دیدار') + '</span>' +
-          '<span class="svc-vip-arrow">' + (isEn ? '→' : '←') + '</span>' +
+          '<span class="svc-vip-arrow" aria-hidden="true">' + svcArrow(isEn) + '</span>' +
         '</div>' +
-      '</div>';
+      '</button>';
     }
 
     if (matchedServices.length > 0) {
@@ -2080,6 +2016,18 @@
     }
   };
   window.openServiceCategory = openServiceCategory;
+  window.openBusinessTile = function (button, id) {
+    if (button.dataset.opening === 'true') return;
+    button.dataset.opening = 'true';
+    button.classList.add('is-pressed');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(function () {
+      button.classList.remove('is-pressed');
+      delete button.dataset.opening;
+      const screen = button.closest('.screen');
+      if (button.isConnected && screen && screen.classList.contains('active')) openServiceDetail(id);
+    }, reduced ? 0 : 200);
+  };
   window.openServiceDetail = openServiceDetail;
   window.serviceAction = serviceAction;
   window.filterCategoryServices = filterCategoryServices;

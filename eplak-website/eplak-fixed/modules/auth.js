@@ -11,6 +11,62 @@
   let otpRequestPending = false;
   let otpVerifyPending = false;
 
+  // A fresh attempt token prevents a delayed SMS/consent from filling a newer login.
+  let smsAttempt = '', smsBufferedCode = '', smsReadyResolve = null, webOtpController = null;
+  function stopOtpSmsConsent() {
+    smsAttempt = ''; smsBufferedCode = '';
+    if (webOtpController) { webOtpController.abort(); webOtpController = null; }
+    if (smsReadyResolve) { smsReadyResolve(); smsReadyResolve = null; }
+    try { if (window.AndroidApp && window.AndroidApp.stopOtpSmsConsent) window.AndroidApp.stopOtpSmsConsent(); } catch (e) {}
+  }
+  async function startOtpSmsConsent() {
+    stopOtpSmsConsent();
+    const attempt = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    smsAttempt = attempt;
+    if (!window.AndroidApp || typeof window.AndroidApp.startOtpSmsConsent !== 'function') {
+      // WebOTP requires HTTPS, browser support and a domain-bound SMS; it never
+      // blocks sending a code and never has access to unrelated messages.
+      if (window.isSecureContext && 'OTPCredential' in window && window.AbortController &&
+          window.navigator && window.navigator.credentials && window.navigator.credentials.get) {
+        try {
+          const controller = new window.AbortController();
+          webOtpController = controller;
+          Promise.resolve(window.navigator.credentials.get({ otp: { transport: ['sms'] }, signal: controller.signal }))
+            .then(credential => {
+              if (credential && attempt === smsAttempt) window.eplakSmsCode(attempt, String(credential.code || ''));
+            }).catch(() => {}).finally(() => { if (webOtpController === controller) webOtpController = null; });
+        } catch (e) { webOtpController = null; }
+      }
+      return;
+    }
+    await new Promise(resolve => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; if (smsReadyResolve === finish) smsReadyResolve = null; resolve(); } };
+      smsReadyResolve = finish;
+      setTimeout(finish, 1500);
+      try { window.AndroidApp.startOtpSmsConsent(attempt); } catch (e) { finish(); }
+    });
+  }
+  window.eplakSmsReady = function (attempt) {
+    if (attempt === smsAttempt && smsReadyResolve) smsReadyResolve();
+  };
+  function applySmsCode() {
+    const screen = document.getElementById('screen-otp');
+    if (!smsBufferedCode || !otpChallengeId || !screen || !screen.classList.contains('active')) return;
+    const boxes = document.querySelectorAll('#screen-otp .otp-box');
+    if (boxes.length !== 4 || Array.from(boxes).some(box => box.value)) { smsBufferedCode = ''; return; }
+    boxes.forEach((box, i) => { box.value = smsBufferedCode[i]; box.classList.add('filled'); });
+    smsBufferedCode = '';
+    setOtpVisualState('');
+    boxes[3].focus();
+  }
+  window.eplakSmsCode = function (attempt, code) {
+    if (attempt !== smsAttempt || !/^[0-9]{4}$/.test(code)) return;
+    // A message may arrive before the server has returned the challenge.
+    smsBufferedCode = code;
+    if (!otpRequestPending) applySmsCode();
+  };
+
   async function requestServerOtp(action, payload) {
     const base = (typeof window.eplakApiBase === 'function')
       ? window.eplakApiBase()
@@ -108,12 +164,14 @@
 
     otpRequestPending = true;
     try {
+      await startOtpSmsConsent();
       const result = await requestServerOtp('send', { phone: phone });
       otpChallengeId = result.challenge_id;
       otpTestCode = result.test_mode ? String(result.test_code || '') : '';
       userProfile.rawPhone = phone;
       updateOtpDescription();
       showScreen('screen-otp');
+      applySmsCode();
       startOtpTimer();
       setTimeout(() => {
         const firstBox = document.querySelector('#screen-otp .otp-box');
@@ -123,6 +181,7 @@
         }
       }, 300);
     } catch (error) {
+      stopOtpSmsConsent();
       /* اگر سرور دلیلِ واقعی را فرستاده باشد (data.error) همان را نشان می‌دهیم.
          وقتی پاسخ اصلاً JSON نباشد (صفحه‌ی خطای HTML یا ۴۰۴) یعنی سایت روی آن
          هاست راه‌اندازی نشده — پس به‌جای پیامِ کلی، راه‌حل گفته می‌شود.
@@ -146,6 +205,16 @@
     if (!el) return;
     setOtpVisualState('');
     let clean = toEnglishDigits(el.value).replace(/[^0-9]/g, '');
+    const allBoxes = document.querySelectorAll('#screen-otp .otp-box');
+    // Safari and keyboards may insert the complete one-time code in the first
+    // input. Distribute it without overwriting digits already typed elsewhere.
+    if (clean.length === 4 && el === allBoxes[0] && allBoxes.length === 4 &&
+        Array.from(allBoxes).slice(1).every(box => !box.value)) {
+      el.value = '';
+      smsBufferedCode = clean;
+      applySmsCode();
+      return;
+    }
     if (clean.length > 1) {
       clean = clean.slice(-1);
     }
@@ -261,6 +330,7 @@
       : (window.i18n && window.i18n.currentLang === 'en');
     otpRequestPending = true;
     try {
+      await startOtpSmsConsent();
       const result = await requestServerOtp('send', { phone: userProfile.rawPhone });
       otpChallengeId = result.challenge_id;
       otpTestCode = result.test_mode ? String(result.test_code || '') : '';
@@ -271,10 +341,12 @@
         b.classList.remove('filled');
       });
       setOtpVisualState('');
+      applySmsCode();
       const firstBox = document.querySelector('#screen-otp .otp-box');
       if (firstBox) firstBox.focus();
       showToast(isEn ? 'Verification code sent' : 'کد تایید ارسال شد');
     } catch (error) {
+      stopOtpSmsConsent();
       const message = isEn
         ? 'Could not resend the verification code. Please try again later.'
         : (error.message && error.message !== 'request_failed' && error.message !== 'invalid_response'
@@ -357,6 +429,7 @@
 
     setOtpVisualState('valid');
     await new Promise(resolve => setTimeout(resolve, 450));
+    stopOtpSmsConsent();
     clearInterval(otpTimerInterval);
     otpChallengeId = '';
     otpTestCode = '';
@@ -410,6 +483,7 @@
   }
 
   function logoutUser() {
+    stopOtpSmsConsent();
     clearInterval(otpTimerInterval);
     otpChallengeId = '';
     otpRequestPending = false;
@@ -450,3 +524,5 @@
   window.verifyOtp = verifyOtp;
   window.startOtpTimer = startOtpTimer;
   window.logoutUser = logoutUser;
+
+  window.eplakStopOtpSmsConsent = stopOtpSmsConsent;

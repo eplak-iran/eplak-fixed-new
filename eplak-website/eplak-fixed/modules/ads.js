@@ -36,7 +36,8 @@
   var SLOTS = [
     { placement: 'home_top',  selector: '#adSlotHomeTop',  imgClass: 'haji-banner-img',   legacy: 'toast' },
     { placement: 'home_mid',  selector: '#adSlotHomeMid',  imgClass: 'home-ad-img',       legacy: 'handler' },
-    { placement: 'dash_slim', selector: '#adSlotDashSlim', imgClass: 'dash-ad-slim-img',  legacy: 'handler' }
+    { placement: 'dash_slim', selector: '#adSlotDashSlim', imgClass: 'dash-ad-slim-img',  legacy: 'handler' },
+    { placement: 'services_slim', selector: '#adSlotServicesSlim', imgClass: 'dash-ad-slim-img', legacy: 'services' }
   ];
 
   /* هر چند وقت یک‌بار تصویر عوض شود (پنل/آزمون می‌تواند عوضش کند) */
@@ -307,8 +308,10 @@
     slot.root.addEventListener('touchcancel', onUp, { passive: true });
 
     slot.root.addEventListener('mousedown', function (e) { onDown(e.clientX, e.clientY); });
-    window.addEventListener('mousemove', function (e) { onMove(e.clientX, e.clientY); });
+    function mouseMove(e) { onMove(e.clientX, e.clientY); }
+    window.addEventListener('mousemove', mouseMove);
     window.addEventListener('mouseup', onUp);
+    slot.disposeDrag = function () { window.removeEventListener('mousemove', mouseMove); window.removeEventListener('mouseup', onUp); };
 
     /* با رفتنِ ماوس روی بنر، چرخشِ خودکار می‌ایستد (مثل کاروسلِ میراث ورامین) */
     slot.root.addEventListener('mouseenter', function () { slot.paused = true; });
@@ -333,6 +336,7 @@
 
   /** رفتارِ قبلیِ بنرهای ثابت (وقتی تبلیغ لینک ندارد) */
   function legacyClick(slot) {
+    if (slot.legacy === 'services' && typeof window.handleSvcAdClick === 'function') { window.handleSvcAdClick(); return; }
     if (slot.legacy === 'handler' && typeof window.handleHomeAdClick === 'function') {
       try { window.handleHomeAdClick(); } catch (e) { /* بی‌ضرر */ }
       return;
@@ -352,6 +356,7 @@
 
     /* «هیچ تبلیغی نیست» ⇒ بنرِ ثابتِ داخل بسته همان‌طور می‌ماند */
     if (!list.length) {
+      if (slot.placement === 'services_slim') slot.root.hidden = true;
       if (!slot.rendered) { return; }
       teardownSlot(slot);
       return;
@@ -362,6 +367,7 @@
 
     teardownSlot(slot);
 
+    if (slot.placement === 'services_slim') slot.root.hidden = false;
     slot.ads = list;
     slot.index = 0;
     slot.track = buildTrack(slot, list);
@@ -442,6 +448,18 @@
     return found;
   }
 
+  function refreshSlots() {
+    var fresh = collectSlots();
+    state.slots.forEach(function (old) {
+      var match = fresh.findIndex(function (item) { return item.root === old.root; });
+      if (match >= 0) fresh[match] = old;
+      else { teardownSlot(old); if (old.disposeDrag) old.disposeDrag(); }
+    });
+    state.slots = fresh;
+    if (state.placements) fresh.forEach(function (slot) { renderSlot(slot, state.placements[slot.placement]); });
+    else if (state.offline) fresh.forEach(function (slot) { if (slot.placement === 'services_slim') slot.root.hidden = false; });
+  }
+
   /* ── خواندن از سرور ───────────────────────────────────────────────────── */
 
   function applyPayload(payload) {
@@ -490,6 +508,7 @@
       /* سرور در دسترس نیست/خطا داد ⇒ بنرهای ثابتِ داخل بسته می‌مانند */
       clearTimeout(timeout);
       state.loading = false;
+      if (!state.loaded) { state.offline = true; state.slots.forEach(function (slot) { if (slot.placement === 'services_slim') slot.root.hidden = false; }); }
       return state.loaded;
     });
   }
@@ -529,6 +548,7 @@
 
   /* برای آزمون و عیب‌یابی */
   window.EplakAds = {
+    refreshSlots: refreshSlots,
     slots: function () { return state.slots; },
     state: state,
     load: loadAds,

@@ -1,0 +1,148 @@
+/* Floating, notched five-item navigation. The controls and routes stay unchanged. */
+.nav-bar {
+  --notch-x: 50%;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  width:calc(100% - 24px);
+  margin:13px 12px max(10px, env(safe-area-inset-bottom, 0px));
+  padding:7px 7px 6px;
+  gap:2px;
+  border:0;
+  border-radius:22px;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+/* The mask only cuts the background, never the buttons or their hit areas. */
+.nav-bar::before {
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:22px;
+  background:linear-gradient(145deg,#171e22,#0b1014);
+  box-shadow:0 10px 26px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.1);
+  -webkit-mask-image:radial-gradient(circle 29px at var(--notch-x) 14px,transparent 99%,#000 100%);
+  mask-image:radial-gradient(circle 29px at var(--notch-x) 14px,transparent 99%,#000 100%);
+}
+#screen-home .nav-bar {--notch-x:90%}
+#screen-dashboard .nav-bar {--notch-x:70%}
+#screen-services .nav-bar {--notch-x:50%}
+#screen-report .nav-bar,#screen-reports .nav-bar {--notch-x:30%}
+#screen-profile .nav-bar {--notch-x:10%}
+html[dir="ltr"] #screen-home .nav-bar {--notch-x:10%}
+html[dir="ltr"] #screen-dashboard .nav-bar {--notch-x:30%}
+html[dir="ltr"] #screen-report .nav-bar,html[dir="ltr"] #screen-reports .nav-bar {--notch-x:70%}
+html[dir="ltr"] #screen-profile .nav-bar {--notch-x:90%}
+.nav-item {
+  position:relative;z-index:1;min-width:0;max-width:76px;min-height:50px;
+  padding:6px 2px 5px;gap:5px;color:#c8d1d2;border:0;border-radius:14px;background:transparent;
+  font-size:10px;font-weight:650;line-height:1.2;
+  transition:color .18s ease,transform .18s ease;
+}
+.nav-item svg {position:relative;z-index:2;width:23px;height:23px;stroke:currentColor;transition:transform .2s ease}
+.nav-item.active,html.day .nav-item.active {color:#ffddc0;background:transparent;border:0;box-shadow:none;font-weight:800}
+.nav-item.active::before {
+  content:'';position:absolute;z-index:1;top:-15px;left:50%;width:45px;height:45px;
+  transform:translateX(-50%);border:1px solid rgba(255,238,216,.8);border-radius:50%;
+  background:linear-gradient(145deg,#ffa462,#f27632);box-shadow:0 5px 16px rgba(218,91,31,.48),inset 0 1px rgba(255,255,255,.45);
+}
+.nav-item.active svg {stroke:#fff;color:#fff;transform:translateY(-11px);filter:none}
+.nav-item.active::after {display:none}
+.nav-item:active {transform:scale(.96)}
+.nav-item:focus-visible,.app-back-btn:focus-visible {outline:3px solid #ffb47d;outline-offset:3px}
+html.day .nav-bar {background:transparent;border:0;box-shadow:none}
+html.day .nav-item {color:#c8d1d2}
+html.day .nav-item.active {color:#ffddc0}
+.app-back-btn {border-radius:13px;gap:7px}
+.app-back-btn svg {width:18px;height:18px;stroke-width:1.75}
+@media(max-width:340px){.nav-bar{width:calc(100% - 16px);margin-inline:8px;padding-inline:4px}.nav-item{font-size:9px;min-height:48px}.nav-item svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.nav-item,.nav-item svg,.app-back-btn,.app-back-btn svg{transition:none}}
+
+/* App-coloured active tab and a gentle transition between tab positions. */
+.nav-bar::before {background:linear-gradient(135deg,#0b3237,#07594f);box-shadow:0 10px 24px rgba(0,53,45,.22),inset 0 1px rgba(255,255,255,.15)}
+.nav-item {color:#c8eae1}
+.nav-item.active,html.day .nav-item.active {color:#c7ffe7}
+.nav-item.active::before {border-color:rgba(215,255,238,.85);background:linear-gradient(145deg,#4be1b9,#079a83);box-shadow:0 5px 16px rgba(0,145,113,.42),inset 0 1px rgba(255,255,255,.45)}
+.nav-item:focus-visible,.app-back-btn:focus-visible {outline-color:#68dbbd}
+html.day .nav-item {color:#d6f2e8}
+html.day .nav-item.active {color:#ddfff1}
+.screen.active .nav-item.active::before {animation:nav-glide .48s cubic-bezier(.2,.8,.2,1) both}
+.screen.active .nav-item.active svg {animation:nav-icon-glide .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nav-glide {
+  0% {transform:translateX(calc(-50% + var(--nav-from, 0px))) translateY(4px) scale(.82)}
+  65% {transform:translateX(-50%) translateY(-3px) scale(1.08)}
+  100% {transform:translateX(-50%) translateY(0) scale(1)}
+}
+@keyframes nav-icon-glide {
+  0% {transform:translateX(var(--nav-from, 0px)) translateY(-7px) scale(.82)}
+  65% {transform:translateX(0) translateY(-14px) scale(1.08)}
+  100% {transform:translateX(0) translateY(-11px) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.screen.active .nav-item.active::before,.screen.active .nav-item.active svg{animation:none}}
+
+/* Liquid wave adapted from the supplied mobile menu. */
+.nav-bar.liquid-ready {height:68px;min-height:68px;align-items:stretch;padding:0 34px;gap:0;margin-top:0;--liquid-bar:#0b514b;--liquid-muted:#c0e3db}
+.nav-bar.liquid-ready::before {display:none}
+.nav-bar.liquid-ready .liquid-shape {position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--liquid-bar);filter:drop-shadow(0 8px 16px rgba(0,40,35,.26));pointer-events:none}
+.nav-bar.liquid-ready .nav-item {height:100%;min-height:0;padding:0;gap:5px;color:var(--liquid-muted);white-space:nowrap}
+.nav-bar.liquid-ready .nav-item.active {color:#edfff7}
+.nav-bar.liquid-ready .nav-item.active::before,.nav-bar.liquid-ready .nav-item.active::after {display:none}
+.nav-bar.liquid-ready .nav-item.active svg {opacity:0;transform:translateY(-20px);animation:none}
+.nav-bar.liquid-ready .liquid-ball {position:absolute;z-index:4;left:0;top:-24px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#4be1b9,#079a83);color:#fff;display:grid;place-items:center;pointer-events:none;box-shadow:0 8px 20px rgba(0,153,120,.45),inset 0 1px rgba(255,255,255,.45);will-change:transform}
+.nav-bar.liquid-ready .liquid-ball svg {width:24px;height:24px;stroke:currentColor;display:block}
+html.day .nav-bar.liquid-ready {--liquid-bar:#e5f8f1;--liquid-muted:#467a70}
+html.day .nav-bar.liquid-ready .nav-item.active {color:#086a59}
+@media(prefers-reduced-motion:reduce){.nav-bar.liquid-ready .nav-item svg{transition:none}}
+
+/* Neutral glass navigation, without the coloured bar or coloured active bubble. */
+.nav-bar.liquid-ready {--liquid-bar:rgba(32,36,39,.72);--liquid-muted:#d5dddc}
+.nav-bar.liquid-ready .liquid-shape {stroke:rgba(255,255,255,.28);stroke-width:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.2))}
+.nav-bar.liquid-ready .nav-item.active {color:#fff}
+.nav-bar.liquid-ready .liquid-ball {color:#263432;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(213,223,221,.96));box-shadow:0 6px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.9)}
+html.day .nav-bar.liquid-ready {--liquid-bar:rgba(255,255,255,.7);--liquid-muted:#506461}
+html.day .nav-bar.liquid-ready .liquid-shape {stroke:rgba(91,113,108,.28);filter:drop-shadow(0 8px 16px rgba(37,60,56,.15))}
+html.day .nav-bar.liquid-ready .nav-item.active {color:#273d39}
+html.day .nav-bar.liquid-ready .liquid-ball {color:#263a36;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(220,230,228,.96))}
+
+/* Glass, wave and original five accent colours from the supplied second menu. */
+.nav-bar.liquid-ready {--liquid-muted:#a5a8cc}
+.nav-bar.liquid-ready .liquid-shape {z-index:0;fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.75);stroke-width:1;filter:none}
+.nav-bar.liquid-ready .nav-item {color:var(--liquid-muted)}
+.nav-bar.liquid-ready .nav-item.active {color:#f1f1ff}
+.nav-bar.liquid-ready .liquid-ball {top:-16px;color:#fff;background:var(--liquid-accent,#6c4dff);box-shadow:0 0 18px 3px var(--liquid-glow,rgba(108,77,255,.45)),0 0 36px 8px var(--liquid-glow-soft,rgba(108,77,255,.18));transition:background .3s,box-shadow .3s}
+html.day .nav-bar.liquid-ready {--liquid-muted:#777a99}
+html.day .nav-bar.liquid-ready .liquid-shape {stroke:rgba(255,255,255,.75);filter:none}
+html.day .nav-bar.liquid-ready .nav-item.active {color:#191a33}
+html.day .nav-bar.liquid-ready .liquid-ball {color:#fff;background:var(--liquid-accent,#6c4dff)}
+@media(prefers-reduced-motion:reduce){.nav-bar.liquid-ready .liquid-ball{transition:none}}
+
+/* No rectangular backing behind the floating icon; retain the wave itself. */
+.nav-bar.liquid-ready .nav-item, .nav-bar.liquid-ready .nav-item.active,
+html.day .nav-bar.liquid-ready .nav-item.active {background:transparent;border:0;box-shadow:none}
+
+/* Third supplied wave menu: clear centre with a softly outlined, moving edge. */
+.nav-bar.liquid-ready {height:58px;min-height:58px;padding:0 26px;--liquid-muted:#a5a8cc}
+.nav-bar.liquid-ready .liquid-shape {fill:none;stroke:rgba(241,241,255,.22);stroke-width:1;filter:none}
+.nav-bar.liquid-ready .liquid-shape .liquid-glint {fill:none;stroke:var(--liquid-accent,#6c4dff);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 86;filter:drop-shadow(0 0 4px var(--liquid-accent,#6c4dff)) drop-shadow(0 0 8px var(--liquid-accent,#6c4dff));animation:liquid-edge-run 5s linear infinite}
+.nav-bar.liquid-ready .liquid-ball {top:-15px;width:42px;height:42px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 12px 1px var(--liquid-glow,rgba(108,77,255,.4)),0 0 26px 4px var(--liquid-glow-soft,rgba(108,77,255,.14))}
+.nav-bar.liquid-ready .liquid-ball svg {width:20px;height:20px}
+.nav-bar.liquid-ready .nav-item {gap:2px}
+.nav-bar.liquid-ready .nav-item svg {width:20px;height:20px}
+html.day .nav-bar.liquid-ready .liquid-shape {stroke:rgba(25,26,51,.22);fill:none}
+html.day .nav-bar.liquid-ready .liquid-shape .liquid-glint {stroke:var(--liquid-accent,#6c4dff)}
+@keyframes liquid-edge-run {to {stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.nav-bar.liquid-ready .liquid-shape .liquid-glint{display:none}}
+
+/* Fourth supplied menu: taller bar, lower labels and a plain coloured bubble. */
+.nav-bar.liquid-ready {height:62px;min-height:62px}
+.nav-bar.liquid-ready .nav-item {justify-content:flex-end;padding:0 0 5px;line-height:15px;gap:2px}
+.nav-bar.liquid-ready .liquid-ball {border:0;box-shadow:none}
+.nav-bar.liquid-ready .liquid-shape .liquid-glint {animation-duration:9s}
+
+/* No background, pseudo-element or backdrop behind the floating circle. */
+.nav-bar.liquid-ready, html.day .nav-bar.liquid-ready {background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-bar.liquid-ready::before,.nav-bar.liquid-ready::after,.nav-bar.liquid-ready .nav-item.active::before,.nav-bar.liquid-ready .nav-item.active::after {display:none;content:none}
+
+/* Fifth supplied menu: glossy coloured bubble; no background behind it. */
+.nav-bar.liquid-ready .liquid-ball, html.day .nav-bar.liquid-ready .liquid-ball {
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.75) 0 6%,transparent 34%),radial-gradient(circle at 50% 120%,rgba(255,255,255,.45),transparent 55%),var(--liquid-accent,#6c4dff);
+}

@@ -40,6 +40,7 @@ $placementSizes = [
     'home_top' => '۱۵۶۰ × ۶۰۰ پیکسل',
     'home_mid' => '۱۵۶۰ × ۶۰۰ پیکسل',
     'dash_slim' => '۱۵۶۰ × ۳۱۲ پیکسل',
+    'services_slim' => '۱۵۶۰ × ۳۱۲ پیکسل',
 ];
 $placementSize = static function (string $placement) use ($placementSizes): string {
     return $placementSizes[$placement] ?? 'اندازه مشخص نشده';
@@ -239,10 +240,18 @@ $editing = $editId > 0 ? eplakAdsGetById($pdo, $editId) : null;
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/admin-icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/admin-icon-180.png">
+<meta name="theme-color" content="#08172d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="پنل ای‌پلاک">
+<script defer src="assets/admin-pwa.js"></script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مدیریت تبلیغات</title>
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <script src="assets/theme.js?v=7"></script>
   <script src="assets/persian-digits.js?v=6"></script>
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
@@ -307,7 +316,7 @@ $editing = $editId > 0 ? eplakAdsGetById($pdo, $editId) : null;
         </div>
         <div style="padding: 4px 6px 10px; line-height: 2; font-size: 13.5px;">
           <p style="margin:0 0 6px;">
-            <strong>سه جای بنر:</strong>
+            <strong>چهار جای بنر:</strong>
             <?php foreach ($placements as $i => $p): ?><?= $i ? ' · ' : '' ?><code><?= htmlspecialchars($p) ?></code> = <?= htmlspecialchars(eplakAdsPlacementLabel($p)) ?> <strong>(<?= htmlspecialchars($placementSize($p)) ?>)</strong><?php endforeach; ?>
           </p>
           <p style="margin:0 0 6px;">
@@ -326,7 +335,7 @@ $editing = $editId > 0 ? eplakAdsGetById($pdo, $editId) : null;
             می‌شود، نه خام.
           </p>
           <p style="margin:0; color: var(--dark-500);">
-            تغییرها <strong>بدون ساختِ دوباره‌ی اپ</strong> در اپِ نصب‌شده دیده می‌شوند (اپ تبلیغ‌ها را از سرور می‌خواند).
+            تغییرها در نسخه‌هایی که از جای بنر مربوط پشتیبانی می‌کنند، پس از تازه‌سازی تبلیغات از سرور دیده می‌شوند. جای بنر خدمات به نسخه جدید اپ نیاز دارد.
             نسخه‌های قدیمی‌تر از ۲.۳ اپ که این بخش را ندارند، همان بنرهای ثابتِ داخل بسته‌شان را نشان می‌دهند.
           </p>
         </div>
@@ -496,7 +505,7 @@ $editing = $editId > 0 ? eplakAdsGetById($pdo, $editId) : null;
               <label for="new_image_file">تصویر (آپلود از سیستم) <span style="color:#b91c1c;">*</span></label>
               <input type="file" class="form-control" id="new_image_file" name="image_file" accept="image/*" data-testid="new-image-file">
               <small style="color:var(--dark-500);">
-                اندازه‌ی پیشنهادی: بنر بزرگ و میانی ۱۵۶۰×۶۰۰ و بنر باریک ۱۵۶۰×۳۱۲ پیکسل.
+                اندازه‌ی پیشنهادی: بنر بزرگ و میانی ۱۵۶۰ × ۶۰۰ پیکسل؛ بنر باریک پیشخوان و بنر خدمات ۱۵۶۰ × ۳۱۲ پیکسل.
                 اگر فایل آپلود کنید، مسیرش خودکار در فیلد پایین گذاشته می‌شود.
               </small>
             </div>
